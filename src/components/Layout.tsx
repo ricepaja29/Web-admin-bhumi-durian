@@ -14,6 +14,7 @@ import {
   Settings,
   User,
   ChevronRight,
+  CalendarDays,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
@@ -35,6 +36,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
     { name: 'Products', href: '/products', icon: Package },
     { name: 'Orders', href: '/orders', icon: ShoppingCart },
+    { name: 'Reservations', href: '/reservations', icon: CalendarDays },
     { name: 'Laporan', href: '/reports', icon: FileText },
   ];
 
@@ -71,6 +73,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       '/products': 'Kelola produk',
       '/orders': 'Kelola pesanan',
       '/reports': 'Laporan dan rekap penjualan',
+      '/reservations': 'Kelola reservasi meja pelanggan',
     };
     return descriptions[location.pathname] || `Welcome back, ${getDisplayName()}`;
   };

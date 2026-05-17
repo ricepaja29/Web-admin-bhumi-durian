@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Loader2, User, Mail, MapPin, Phone, Shield } from "lucide-react";
 
-const BACKEND_URL = "http://192.168.31.101:9090/api/v1";
+const BACKEND_URL = "http://192.168.31.174:9090/api/v1";
 
 interface UserProfile {
   user_id: number;
@@ -20,10 +20,9 @@ const Profile: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   const token = localStorage.getItem("token");
-  const userId = localStorage.getItem("user_id"); // 🔥 pakai ID
+  const userId = localStorage.getItem("user_id"); 
 
   useEffect(() => {
-    // ❗ GUARD ANTI LOADING MUTER
     if (!token || !userId) {
       setError("User belum login");
       setLoading(false);
@@ -50,7 +49,7 @@ const Profile: React.FC = () => {
       } catch (err: any) {
         setError(err.message || "Terjadi kesalahan");
       } finally {
-        setLoading(false); // ✅ WAJIB
+        setLoading(false); 
       }
     };
 

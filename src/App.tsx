@@ -17,14 +17,15 @@ import OrderDetails from './pages/OrderDetails';
 import AddProduct from './pages/AddProduct';
 import EditProduct from './pages/EditProduct';
 import Profile from './pages/Profile';
-import Reports from './pages/Reports'; // ✅ PERBAIKAN DI SINI
+import Reports from './pages/Reports';
+import AdminReservation from './pages/AdminReservation'; // 🔥 TAMBAHAN
 
 import Layout from './components/Layout';
 
 import './index.css';
 
 // ================= PROTECTED ROUTE =================
-function ProtectedRoute({ children }: { children: React.ReactNode }) {
+function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth();
   return isAuthenticated ? <>{children}</> : <Navigate to="/login" replace />;
 }
@@ -112,13 +113,25 @@ function App() {
               }
             />
 
-            {/* ================= REPORTS (✅ BARU) ================= */}
+            {/* ================= REPORTS ================= */}
             <Route
               path="/reports"
               element={
                 <ProtectedRoute>
                   <Layout>
                     <Reports />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+
+            {/* ================= RESERVATIONS (🔥 BARU) ================= */}
+            <Route
+              path="/reservations"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <AdminReservation />
                   </Layout>
                 </ProtectedRoute>
               }

@@ -16,7 +16,6 @@ const Login: React.FC = () => {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  // ✅ redirect AMAN (TIDAK LOOP)
   if (isAuthenticated) {
     navigate('/dashboard', { replace: true });
   }
@@ -26,7 +25,6 @@ const Login: React.FC = () => {
     setError('');
     setLoading(true);
 
-    // fallback biar ga blank walau auth error
     if (!login) {
       navigate('/dashboard');
       return;

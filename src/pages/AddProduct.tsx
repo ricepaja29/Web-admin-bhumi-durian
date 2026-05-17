@@ -5,7 +5,6 @@ import { ArrowLeft, Upload, X, Image as ImageIcon, Package, DollarSign, Tag, Sta
 const AddProduct: React.FC = () => {
   const navigate = useNavigate();
 
-  // State data produk
   const [formData, setFormData] = useState({
     name: '',
     description: '',
@@ -16,18 +15,15 @@ const AddProduct: React.FC = () => {
     created_by: '1',
   });
 
-  // State untuk gambar
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // ✅ URL Backend
   const BACKEND_URL = 'http://192.168.31.101:9090/api/v1/products';
   const categories = ['makanan', 'minuman bhumi', 'olahan durian', 'cemilan'];
 
-  // Handle input
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
@@ -38,7 +34,6 @@ const AddProduct: React.FC = () => {
     }));
   };
 
-  // Upload gambar
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -47,13 +42,11 @@ const AddProduct: React.FC = () => {
     }
   };
 
-  // Hapus gambar
   const removeImage = () => {
     setImageFile(null);
     setImagePreview(null);
   };
 
-  // 🧩 Submit ke backend
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -65,7 +58,6 @@ const AddProduct: React.FC = () => {
       return;
     }
 
-    // Ambil token JWT (hasil login)
     const token = localStorage.getItem('token');
     if (!token) {
       setError('⚠️ Anda harus login terlebih dahulu.');

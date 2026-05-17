@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Upload, X, Package, Star, Save, Loader2 } from 'lucide-react';
 
-const BACKEND_URL = 'http://192.168.31.101:9090';
+const BACKEND_URL = 'http://192.168.31.174:9090';
 
 interface Product {
   name: string;
@@ -85,13 +85,11 @@ const EditProduct: React.FC = () => {
     }
   };
 
-  // ================= REMOVE IMAGE =================
   const removeImage = () => {
     setImage(null);
     setImagePreview(null);
   };
 
-  // ================= SUBMIT =================
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);

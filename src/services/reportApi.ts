@@ -17,6 +17,5 @@ export const getSalesReport = async (
     },
   });
 
-  // 🔥 SAMA PERSIS POLA dashboardApi.ts
   return response.data.data;
 };

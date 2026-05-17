@@ -69,7 +69,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const login = async (email: string, password: string): Promise<boolean> => {
     try {
       const response = await fetch(
-        'http://192.168.31.101:9090/api/v1/login',
+        'http://192.168.31.174:9090/api/v1/login',
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

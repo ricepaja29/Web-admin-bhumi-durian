@@ -15,7 +15,7 @@ interface Order {
   created_at: string;
 }
 
-const BACKEND_URL = "http://192.168.31.101:9090";
+const BACKEND_URL = "http://192.168.31.174:9090";
 
 const Orders: React.FC = () => {
   const navigate = useNavigate();
